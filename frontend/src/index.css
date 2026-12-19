@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-black font-sans text-slate-200 antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: #7b5cff;
+    color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .hero-glow-radial {
+    background: radial-gradient(
+      circle at 50% 35%,
+      rgba(123, 92, 255, 0.12) 0%,
+      rgba(232, 28, 255, 0.05) 30%,
+      rgba(0, 0, 0, 0) 70%
+    );
+  }
+
+  .btn-hero-glow {
+    box-shadow: 0 0 28px -4px rgba(37, 99, 235, 0.65), 0 0 10px rgba(123, 92, 255, 0.4);
+  }
+  .btn-hero-glow:hover {
+    box-shadow: 0 0 35px -2px rgba(37, 99, 235, 0.85), 0 0 16px rgba(123, 92, 255, 0.6);
+  }
+
+  .glass-card {
+    background: rgba(13, 13, 18, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card:hover {
+    border-color: rgba(123, 92, 255, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(123, 92, 255, 0.15);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass-card:hover {
+      transform: none;
+    }
+  }
+
+  .wireframe-container {
+    position: relative;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
+  }
+  .line-wave {
+    fill: none;
+    stroke-width: 1.1;
+  }
+
+  /* Auth pages cybernetic glass surface & animations */
+  .auth-glass-card {
+    background: rgba(12, 12, 16, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    box-shadow:
+      0 28px 80px -20px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .auth-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(202, 190, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(202, 190, 255, 0.06) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 50%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 60% at 50% 50%, #000 60%, transparent 100%);
+  }
+
+  .btn-cyber-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-cyber-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .btn-cyber-shimmer:hover::after {
+    transform: translateX(120%) skewX(-18deg);
+  }
+  .btn-cyber-shimmer:disabled::after {
+    display: none;
+  }
+
+  .auth-enter {
+    animation: authCardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .auth-stagger > * {
+    animation: authItemFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .auth-stagger > *:nth-child(1) { animation-delay: 0.06s; }
+  .auth-stagger > *:nth-child(2) { animation-delay: 0.11s; }
+  .auth-stagger > *:nth-child(3) { animation-delay: 0.16s; }
+  .auth-stagger > *:nth-child(4) { animation-delay: 0.21s; }
+  .auth-stagger > *:nth-child(5) { animation-delay: 0.26s; }
+  .auth-stagger > *:nth-child(6) { animation-delay: 0.31s; }
+  .auth-stagger > *:nth-child(7) { animation-delay: 0.36s; }
+  .auth-stagger > *:nth-child(8) { animation-delay: 0.41s; }
+
+  .auth-orb-1 {
+    animation: orbDriftA 14s ease-in-out infinite;
+  }
+  .auth-orb-2 {
+    animation: orbDriftB 18s ease-in-out infinite;
+  }
+  .auth-orb-3 {
+    animation: orbPulse 10s ease-in-out infinite;
+  }
+  .auth-scanline {
+    animation: scanSweep 9s linear infinite;
+  }
+  .auth-slide-down {
+    animation: slideDownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .auth-shake {
+    animation: authShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-enter,
+    .auth-stagger > *,
+    .auth-orb-1,
+    .auth-orb-2,
+    .auth-orb-3,
+    .auth-scanline,
+    .auth-slide-down,
+    .auth-shake {
+      animation: none !important;
+    }
+    .btn-cyber-shimmer::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes authCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authItemFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    transform: translate(-46%, 24px) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    transform: translate(-54%, -22px) scale(1.06);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.6;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes authShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
