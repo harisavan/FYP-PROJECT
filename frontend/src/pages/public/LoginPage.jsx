@@ -327,7 +327,17 @@ export default function LoginPage() {
               {status === 'success' && (
                 <div className="auth-slide-down rounded-xl border border-brand-cyan/30 bg-brand-cyan/10 px-3.5 py-2.5 text-xs text-cyan-100">
                   Demo session established for <span className="font-mono font-semibold">{email}</span> as{' '}
-                  <span className="font-semibold capitalize">{activeRole.label}</span>. Dashboards will connect here once built.
+                  <span className="font-semibold capitalize">{activeRole.label}</span>.{' '}
+                  {activeRole.id === 'citizen' ? (
+                    <Link
+                      to={ROUTES.CITIZEN_DASHBOARD}
+                      className="font-mono font-semibold text-brand-cyan underline underline-offset-2 hover:text-white"
+                    >
+                      Open Citizen Dashboard →
+                    </Link>
+                  ) : (
+                    <span>Dashboards will connect here once built.</span>
+                  )}
                 </div>
               )}
             </form>

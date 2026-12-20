@@ -142,6 +142,41 @@
     animation: authShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   }
 
+  /* Dashboard cyber glass & animations */
+  .dash-glass-card {
+    background: rgba(18, 17, 23, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  }
+  .dash-glass-card:hover {
+    border-color: rgba(139, 115, 255, 0.28);
+  }
+
+  .dash-enter {
+    animation: authItemFade 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .dash-stagger > * {
+    animation: authItemFade 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .dash-stagger > *:nth-child(1) { animation-delay: 0.04s; }
+  .dash-stagger > *:nth-child(2) { animation-delay: 0.09s; }
+  .dash-stagger > *:nth-child(3) { animation-delay: 0.14s; }
+  .dash-stagger > *:nth-child(4) { animation-delay: 0.19s; }
+  .dash-stagger > *:nth-child(5) { animation-delay: 0.24s; }
+
+  .dash-radar-sweep {
+    background: conic-gradient(from 0deg, rgba(24, 200, 255, 0.28) 0deg, rgba(24, 200, 255, 0) 68deg, transparent 360deg);
+    animation: radarRotate 5.5s linear infinite;
+  }
+
+  .dash-bar-grow {
+    animation: barGrowX 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: left center;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .auth-enter,
     .auth-stagger > *,
@@ -150,13 +185,27 @@
     .auth-orb-3,
     .auth-scanline,
     .auth-slide-down,
-    .auth-shake {
+    .auth-shake,
+    .dash-enter,
+    .dash-stagger > *,
+    .dash-radar-sweep,
+    .dash-bar-grow {
       animation: none !important;
     }
     .btn-cyber-shimmer::after {
       display: none;
     }
   }
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes barGrowX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @keyframes authCardEnter {
