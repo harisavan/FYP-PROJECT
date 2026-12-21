@@ -19,6 +19,9 @@ import AssignedTasksPage from '@/pages/crew/AssignedTasksPage';
 import TaskDetailPage from '@/pages/crew/TaskDetailPage';
 import CompletedTasksPage from '@/pages/crew/CompletedTasksPage';
 
+import AdminDashboardPage from '@/pages/admin/AdminDashboardPage';
+import HazardsListPage from '@/pages/admin/HazardsListPage';
+
 import ProfilePage from '@/pages/shared/ProfilePage';
 import NotificationsPage from '@/pages/shared/NotificationsPage';
 import NotFoundPage from '@/pages/shared/NotFoundPage';
@@ -51,6 +54,9 @@ export default function AppRoutes() {
         <Route path={ROUTES.MY_REPORTS} element={<MyReportsPage />} />
         <Route path={ROUTES.REPORT_DETAIL} element={<ReportDetailPage />} />
         <Route path={ROUTES.SERVICE_AREA_MAP} element={<ServiceAreaMapPage />} />
+         {/* Admin */}
+        <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboardPage />} />
+        <Route path={ROUTES.ADMIN_HAZARDS} element={<HazardsListPage />} />
 
         {/* Crew */}
         <Route path={ROUTES.CREW_TASKS} element={<AssignedTasksPage />} />
