@@ -1,20 +1,32 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import PublicLayout from '@/layouts/PublicLayout';
 import AuthLayout from '@/layouts/AuthLayout';
 import DashboardLayout from '@/layouts/DashboardLayout';
+
 import LandingPage from '@/pages/public/LandingPage';
 import LoginPage from '@/pages/public/LoginPage';
 import SignUpPage from '@/pages/public/SignUpPage';
 import ForgotPasswordPage from '@/pages/public/ForgotPasswordPage';
 import ResetPasswordPage from '@/pages/public/ResetPasswordPage';
+
 import CitizenDashboardPage from '@/pages/citizen/CitizenDashboardPage';
 import ReportHazardPage from '@/pages/citizen/ReportHazardPage';
 import MyReportsPage from '@/pages/citizen/MyReportsPage';
 import ReportDetailPage from '@/pages/citizen/ReportDetailPage';
 import ServiceAreaMapPage from '@/pages/citizen/ServiceAreaMapPage';
+
+import AssignedTasksPage from '@/pages/crew/AssignedTasksPage';
+import TaskDetailPage from '@/pages/crew/TaskDetailPage';
+import CompletedTasksPage from '@/pages/crew/CompletedTasksPage';
+
+import ProfilePage from '@/pages/shared/ProfilePage';
+import NotificationsPage from '@/pages/shared/NotificationsPage';
+import NotFoundPage from '@/pages/shared/NotFoundPage';
+import UnauthorizedPage from '@/pages/shared/UnauthorizedPage';
+
 import { ROUTES } from './routePaths';
 
-// Only implemented pages are registered here. Add each new page as it is built.
+// Only implemented pages are registered here. Admin pages will be added inside the DashboardLayout group.
 export default function AppRoutes() {
   return (
     <Routes>
@@ -27,18 +39,28 @@ export default function AppRoutes() {
         <Route path={ROUTES.SIGNUP} element={<SignUpPage />} />
         <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
         <Route path={ROUTES.RESET_PASSWORD} element={<ResetPasswordPage />} />
+        <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
+        {/* Any unknown URL */}
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
 
       <Route element={<DashboardLayout />}>
+        {/* Citizen */}
         <Route path={ROUTES.CITIZEN_DASHBOARD} element={<CitizenDashboardPage />} />
         <Route path={ROUTES.REPORT_HAZARD} element={<ReportHazardPage />} />
         <Route path={ROUTES.MY_REPORTS} element={<MyReportsPage />} />
         <Route path={ROUTES.REPORT_DETAIL} element={<ReportDetailPage />} />
         <Route path={ROUTES.SERVICE_AREA_MAP} element={<ServiceAreaMapPage />} />
-      </Route>
 
-      {/* Temporary fallback until NotFoundPage is built */}
-      <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
+        {/* Crew */}
+        <Route path={ROUTES.CREW_TASKS} element={<AssignedTasksPage />} />
+        <Route path={ROUTES.CREW_TASK_DETAIL} element={<TaskDetailPage />} />
+        <Route path={ROUTES.CREW_COMPLETED} element={<CompletedTasksPage />} />
+
+        {/* Shared by every role */}
+        <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+        <Route path={ROUTES.NOTIFICATIONS} element={<NotificationsPage />} />
+      </Route>
     </Routes>
   );
 }
