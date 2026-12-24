@@ -25,6 +25,9 @@ import HazardsListPage from '@/pages/admin/HazardsListPage';
 import HazardDetailPage from '@/pages/admin/HazardDetailPage';
 import AdminMapViewPage from '@/pages/admin/AdminMapViewPage';
 
+import WorkOrdersPage from '@/pages/admin/WorkOrdersPage';
+import CrewManagementPage from '@/pages/admin/CrewManagementPage';
+
 import ProfilePage from '@/pages/shared/ProfilePage';
 import NotificationsPage from '@/pages/shared/NotificationsPage';
 import NotFoundPage from '@/pages/shared/NotFoundPage';
@@ -62,6 +65,8 @@ export default function AppRoutes() {
         <Route path={ROUTES.ADMIN_HAZARDS} element={<HazardsListPage />} />
         <Route path={ROUTES.ADMIN_HAZARD_DETAIL} element={<HazardDetailPage />} />
         <Route path={ROUTES.ADMIN_MAP} element={<AdminMapViewPage />} />
+        <Route path={ROUTES.ADMIN_WORK_ORDERS} element={<WorkOrdersPage />} />
+        <Route path={ROUTES.ADMIN_CREWS} element={<CrewManagementPage />} />
 
         {/* Crew */}
         <Route path={ROUTES.CREW_TASKS} element={<AssignedTasksPage />} />

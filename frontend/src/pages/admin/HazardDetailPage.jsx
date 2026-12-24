@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ROUTES } from '@/routes/routePaths';
 import { TYPE_LABEL } from '@/data/adminMockData';
 import { getHazardDetail } from '@/data/adminDetailData';
+import { createWorkOrder } from '@/data/opsStore';
 import HazardThumb from '@/components/citizen/HazardThumb';
 import { IconArrowBack, IconCheckCircle, IconInfo } from '@/components/auth/AuthIcons';
 import { IconAlertTriangle } from '@/components/citizen/CitizenIcons';
@@ -25,6 +26,7 @@ function HazardDetailInner({ id }) {
   const [h, setH] = useState(() => getHazardDetail(id));
   const [reopening, setReopening] = useState(false);
   const [reopenReason, setReopenReason] = useState('');
+    const [orderError, setOrderError] = useState('');
 
   if (!h) {
     return (
@@ -47,9 +49,17 @@ function HazardDetailInner({ id }) {
   };
   const reject = (reason) => update({ status: 'Rejected', rejectionReason: reason }, `Rejected: ${reason}`);
   const retryAi = () => update({ aiStatus: 'Completed', confidence: 82.4, detections: [{ cls: TYPE_LABEL[h.type], confidence: 82.4, box: '140, 100, 190 x 125 px', trackId: null }] }, 'AI analysis retried: result stored');
-  const createOrder = ({ crew, priority, dueDate, notes }) => {
-    const wo = { id: `WO-2025-${String(Math.floor(Math.random() * 9000) + 1000)}`, crew, priority, due: dueDate, notes };
+    const createOrder = ({ crew, priority, dueDate, notes }) => {
+    // saved in the shared store, so it also appears on the Work Orders screen
+    const res = createWorkOrder({ hazard: h, crewName: crew, priority, dueDate, notes });
+    if (res.error) {
+      setOrderError(res.error);
+      return;
+    }
+    setOrderError('');
+    const wo = { id: res.workOrder.id, crew, priority, due: dueDate, notes };
     update({ status: 'Scheduled', crew, workOrder: wo, needsAssignment: false }, `Work order ${wo.id} assigned to ${crew}`);
+  
   };
   const reopen = () => {
     update({ status: 'Scheduled', needsAssignment: true, crew: null, workOrder: null }, `Reopened by Admin${reopenReason.trim() ? `: ${reopenReason.trim()}` : ''}`);
@@ -96,6 +106,11 @@ function HazardDetailInner({ id }) {
             {wantsOrder && (
               <>
                 {h.needsAssignment && <p className="mb-3 text-xs text-amber-200">This hazard was reopened. Make a new assignment.</p>}
+                                {orderError && (
+                  <p className="mb-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200" role="alert">
+                    {orderError}
+                  </p>
+                )}
                 <WorkOrderForm hazard={h} onSubmit={createOrder} />
               </>
             )}

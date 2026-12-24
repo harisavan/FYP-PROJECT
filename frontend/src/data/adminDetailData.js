@@ -1,5 +1,6 @@
 import { CREW_TASKS } from './crewMockData';
-import { CREWS, HAZARDS, TYPE_LABEL } from './adminMockData';
+import { HAZARDS, TYPE_LABEL } from './adminMockData';
+import { activeCrewsFor, crewTypeFor } from './opsStore';
 
 // ---------------------------------------------------------------- service area (GeoJSON-style ring: [lat, lng])
 export const BOUNDARY = {
@@ -33,8 +34,9 @@ export const MAP_HAZARDS = HAZARDS.map((h) => ({ ...h, ...coordsOf(h) }));
 // What the reporter selected can differ from what the AI detected (FR-AI-08)
 const SELECTED_OVERRIDE = { 'SPOT-9812': 'pothole', 'SPOT-9776': 'crack', 'SPOT-9830': 'pothole' };
 
-export const crewTypeFor = (type) => (type === 'garbage' ? 'Sanitation' : 'Repair');
-export const crewsFor = (type) => CREWS.filter((c) => c.type === crewTypeFor(type));
+export { crewTypeFor };
+// Only active crew accounts of the matching type (see Crew Management)
+export const crewsFor = (type) => activeCrewsFor(type);
 
 /** Detail record used by the Hazard Detail / Verification screen. Real app: GET /api/hazards/{id} */
 export function getHazardDetail(id) {
