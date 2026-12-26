@@ -27,6 +27,8 @@ import AdminMapViewPage from '@/pages/admin/AdminMapViewPage';
 
 import WorkOrdersPage from '@/pages/admin/WorkOrdersPage';
 import CrewManagementPage from '@/pages/admin/CrewManagementPage';
+import BoundaryManagementPage from '@/pages/admin/BoundaryManagementPage';
+import UserManagementPage from '@/pages/admin/UserManagementPage';
 
 import ProfilePage from '@/pages/shared/ProfilePage';
 import NotificationsPage from '@/pages/shared/NotificationsPage';
@@ -35,7 +37,7 @@ import UnauthorizedPage from '@/pages/shared/UnauthorizedPage';
 
 import { ROUTES } from './routePaths';
 
-// Only implemented pages are registered here. Admin pages will be added inside the DashboardLayout group.
+// All 25 planned screens are now registered.
 export default function AppRoutes() {
   return (
     <Routes>
@@ -67,6 +69,8 @@ export default function AppRoutes() {
         <Route path={ROUTES.ADMIN_MAP} element={<AdminMapViewPage />} />
         <Route path={ROUTES.ADMIN_WORK_ORDERS} element={<WorkOrdersPage />} />
         <Route path={ROUTES.ADMIN_CREWS} element={<CrewManagementPage />} />
+        <Route path={ROUTES.ADMIN_BOUNDARY} element={<BoundaryManagementPage />} />
+        <Route path={ROUTES.ADMIN_USERS} element={<UserManagementPage />} />
 
         {/* Crew */}
         <Route path={ROUTES.CREW_TASKS} element={<AssignedTasksPage />} />
