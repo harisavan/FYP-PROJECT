@@ -72,6 +72,10 @@ export default function LoginPage() {
       setRole('citizen');
       setEmail('haris.aziz@spot.pk');
       setPassword('CyberPotholeDetector99!');
+    } else if (type === 'crew') {
+      setRole('crew');
+      setEmail('t.mahmood@cda.gov.pk');
+      setPassword('CrewIslamabadH12@Safe');
     } else {
       setRole('admin');
       setEmail('maaz.ullah@spot.gov.pk');
@@ -328,16 +332,22 @@ export default function LoginPage() {
                 <div className="auth-slide-down rounded-xl border border-brand-cyan/30 bg-brand-cyan/10 px-3.5 py-2.5 text-xs text-cyan-100">
                   Demo session established for <span className="font-mono font-semibold">{email}</span> as{' '}
                   <span className="font-semibold capitalize">{activeRole.label}</span>.{' '}
-                  {activeRole.id === 'citizen' ? (
-                    <Link
-                      to={ROUTES.CITIZEN_DASHBOARD}
-                      className="font-mono font-semibold text-brand-cyan underline underline-offset-2 hover:text-white"
-                    >
-                      Open Citizen Dashboard →
-                    </Link>
-                  ) : (
-                    <span>Dashboards will connect here once built.</span>
-                  )}
+                  <Link
+                    to={
+                      activeRole.id === 'admin'
+                        ? ROUTES.ADMIN_DASHBOARD
+                        : activeRole.id === 'crew'
+                          ? ROUTES.CREW_TASKS
+                          : ROUTES.CITIZEN_DASHBOARD
+                    }
+                    className="font-mono font-semibold text-brand-cyan underline underline-offset-2 hover:text-white"
+                  >
+                    {activeRole.id === 'admin'
+                      ? 'Open Admin Dashboard →'
+                      : activeRole.id === 'crew'
+                        ? 'Open Crew Tasks →'
+                        : 'Open Citizen Dashboard →'}
+                  </Link>
                 </div>
               )}
             </form>
@@ -406,6 +416,14 @@ export default function LoginPage() {
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-magenta" />
                   Admin (Maaz Ullah - CDA ISB)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemo('crew')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.06] bg-[#1c1b23] px-2.5 py-1.5 font-mono text-[10px] font-medium text-[#d8d4e5] transition-colors hover:border-brand-violet/40 hover:bg-[#24232d] hover:text-white"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-violet" />
+                  Crew (Tariq Mahmood)
                 </button>
               </div>
             </div>
